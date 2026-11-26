@@ -1,12 +1,132 @@
-# for i in range(1,10):
-#  print(i)
+import tkinter as tk
+from tkinter import messagebox
+import random
 
-# i = 1
-# while i < 6:
-#   print(i)
-#   i += 1
+# requirement 2:IPO
+# Input: Vehicle information, Mileage, Menu choices, Maintenance expenses
+# Process: Calculation for maintenance status, Mileage since rotation,
+         #Generate random maintenance tips, Calculate total expenses
+# Output: Vehicle information, Maintenance status,
+          #Random maintenance tip, Total maintenance expenses and Exit message
 
-i=1
-while i<100:
- print("i love him")
- i+=1
+# Requirement 1: program setup of main() module
+def main():
+    #Requirement 3: Welcome dialog box
+    messagebox.showinfo("Auto Care",
+                   "Welcome to Auto care- Car Maintenance and expenses Tracker"
+    )# welcome message using messagebox.showinfo()
+
+    #Required vehicle information such as car name,model,manufacture year and current mileage ask from user
+    name = input("Enter name of the car: ")
+    model = input("Enter car model: ")
+    year = int(input("Enter car manufacture year: "))
+    current_mileage = int(input("Enter current mileage of car: "))
+
+    while True:
+
+        #Requirement 4: Numbered Input Menu
+        print("\n =========AUTO CARE MENU========= ")
+        print("1.View Vehicle Information")
+        print("2.Check Oil Change")
+        print("3.Check Tyre Rotation")
+        print("4. Calculate Maintenance Expenses")
+        print("5.Random Maintenance Tip")
+        print("6.Exit")
+
+        #Ask user for menu choice
+        choice = input("Choose any option: ")
+
+        #Requirement 5: using if/elif/else statement to process the menu choice
+        if choice == "1":
+
+            print("\nVehicle Information")
+            print("Name of car is :", name)
+            print("Model is :", model)
+            print("Car manufacture year :", year)
+            print("Current Mileage of vehicle is:", current_mileage)
+
+        elif choice == "2":
+
+            last_oil_change=int(input("Enter mileage at last oil change:"))
+
+            #Requirement 6: Mathematical Calculation
+            #Calculate when the next oil change is due.
+            mileage_since_oil = current_mileage - last_oil_change
+            print("Mileage since last oil change is :", mileage_since_oil)
+
+            # Check whether oil change is due or not
+            if mileage_since_oil >= 5000:
+                print("Oil change is due.")
+            else:
+                print("Oil change is not due yet.")
+
+        elif choice == "3":
+
+            last_rotation = int(input("Enter mileage at last tire rotation: "))
+
+            #Calculate when tire rotation is due
+            mileage_since_rotation = current_mileage - last_rotation
+            print("Mileage since last tire rotation:", mileage_since_rotation)
+
+            # Check whether tire rotation is due or not
+            if mileage_since_rotation >=5000:
+                print("Tire rotation is due.")
+            else:
+                print("Tire rotation is not due yet.")
+
+        elif choice == "4":
+            print("\n====== Maintenance Expenses ======")
+
+            # Ask the user for different maintenance cost
+            oil_cost = float(input("Enter oil change expense: "))
+            tire_cost = float(input("Enter tire rotation expense: "))
+            brake_cost = float(input("Enter brake maintenance expense: "))
+            battery_cost = float(input("Enter battery maintenance expense: "))
+
+            # Calculate the  total maintenance expenses of car
+            total_expenses = ( oil_cost + tire_cost+ brake_cost+ battery_cost)
+
+            # Display total  expense required for maintenance
+            print("Total Maintenance Expenses of car is :$", total_expenses)
+
+        elif choice == "5":
+
+            #Requirement7: Generate random number to select one maintenance tip
+            tips=[
+                "Check engine oil regularly",
+                "Rotate tyres regularly",
+                "Check tyre pressure every month",
+                "Check your brake condition regularly",
+                "Check your car battery"
+            ]
+            tip_num=random.randint(0,len(tips) - 1)
+
+            #display the selected maintenance tip
+            print("\nMaintenance Tip:")
+            print(tips[tip_num])
+
+        elif choice == "6":
+
+            # Requirement #9: # Requirement #9: Use askyesno() dialog box to confirm whether the user wants to exit
+            answer = messagebox.askyesno(
+                "Exit",
+                "Are you sure you want to exit?"
+            )
+
+            #Confirm whether the user wants to exit the application
+            if answer:
+                print("Thank you for using Auto Care!!")
+                break
+
+            else:
+                print("Returning back to menu")
+
+        else:
+
+            print("Invalid choice. Please select option 1 to 6.")
+
+#--------------------------------------------------------------------------
+# Run main function
+#Requirement 1: Invoke main()
+if __name__ == "__main__":
+    main()
